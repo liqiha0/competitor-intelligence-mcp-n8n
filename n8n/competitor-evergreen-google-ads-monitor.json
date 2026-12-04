@@ -1,0 +1,298 @@
+{
+  "name": "Competitor Evergreen Google & YouTube Ads Monitor (Real-Time API)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Competitor Evergreen Google & YouTube Ads Monitor\n\n### How it works\nEvery week (or on manual test), this workflow takes a list of competitor domains, calls the **Google Ads Transparency Real-Time Server Actor** (`google-ads-transparency-intel`), isolates **evergreen ads running for 30+ days**, extracts YouTube video IDs/URLs and EU DSA reach metrics, saves deduplicated rows into Google Sheets, and builds a ready-to-send weekly executive digest.\n\n### Setup\n1. Create a free Apify account and copy your API token (`Settings > Integrations`).\n2. In **Fetch Evergreen Google Ads**, create a **Header Auth** credential: Name = `Authorization`, Value = `Bearer YOUR_APIFY_TOKEN`.\n3. In **Configure Competitor Domains**, replace `shopify.com` and `klaviyo.com` with your competitors.\n4. In **Save to Google Sheets**, select your Google Sheets OAuth credential and target Spreadsheet ID (with an `EvergreenAds` tab).\n5. Optionally connect **Build Weekly Digest** to Slack, Gmail, or Notion.\n\n### Customization\n- Lower `minDaysActive` to `7` to track early creative tests, or set `format` to `VIDEO` to focus exclusively on competitor YouTube campaigns.\n- Filter by country ISO-2 code (`US`, `GB`, `DE`) instead of `ALL`.",
+        "height": 460,
+        "width": 520,
+        "color": 3
+      },
+      "id": "11111111-1111-4111-8111-111111111101",
+      "name": "Overview Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-420, -240]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Schedule & Competitor List\nEdit `domains`, `region`, `format`, `minDaysActive`, and `limit` here.",
+        "height": 260,
+        "width": 660,
+        "color": 5
+      },
+      "id": "11111111-1111-4111-8111-111111111102",
+      "name": "Section 1 Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 120]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Fetch Evergreen Ads (Real-Time Server Actor)\nCalls `POST /v1/ads` over HTTPS with zero proxies or polling.",
+        "height": 260,
+        "width": 500,
+        "color": 4
+      },
+      "id": "11111111-1111-4111-8111-111111111103",
+      "name": "Section 2 Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [860, 120]
+    },
+    {
+      "parameters": {
+        "content": "### 3. Rank, Export & Weekly Digest\nDeduplicates by `creativeId`, upserts into Google Sheets, and builds a summary digest.",
+        "height": 260,
+        "width": 560,
+        "color": 6
+      },
+      "id": "11111111-1111-4111-8111-111111111104",
+      "name": "Section 3 Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1400, 120]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "22222222-2222-4222-8222-222222222201",
+      "name": "Weekly Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 220]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-domains",
+              "name": "domains",
+              "value": "[\"shopify.com\", \"klaviyo.com\"]",
+              "type": "array"
+            },
+            {
+              "id": "assign-region",
+              "name": "region",
+              "value": "ALL",
+              "type": "string"
+            },
+            {
+              "id": "assign-format",
+              "name": "format",
+              "value": "ALL",
+              "type": "string"
+            },
+            {
+              "id": "assign-mindays",
+              "name": "minDaysActive",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "assign-limit",
+              "name": "limit",
+              "value": 25,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "22222222-2222-4222-8222-222222222202",
+      "name": "Configure Competitor Domains",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [420, 220]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "domains",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "id": "22222222-2222-4222-8222-222222222203",
+      "name": "Split Competitor Domains",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [640, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://liqihao--google-ads-transparency-intel.apify.actor/v1/ads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domain: $json.domains, region: $json.region || 'ALL', format: $json.format || 'ALL', minDaysActive: Number($json.minDaysActive ?? 30), includeDetails: true, extractYouTube: true, limit: Number($json.limit ?? 25) }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 300
+            }
+          },
+          "timeout": 45000
+        }
+      },
+      "id": "22222222-2222-4222-8222-222222222204",
+      "name": "Fetch Evergreen Google Ads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 220],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_HEADER_CREDENTIAL_ID",
+          "name": "Apify Bearer Token (Header Auth)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const seen = new Set();\nconst creatives = [];\n\nfor (const inputItem of $input.all()) {\n  const payload = inputItem.json || {};\n  const ads = Array.isArray(payload.items) ? payload.items : [];\n  for (const ad of ads) {\n    if (!ad || !ad.creativeId || seen.has(ad.creativeId)) continue;\n    seen.add(ad.creativeId);\n    creatives.push({\n      creativeId: ad.creativeId,\n      advertiserName: ad.advertiserName || ad.advertiserId || '',\n      domain: ad.domain || ad.queryTarget || '',\n      format: ad.format || 'UNKNOWN',\n      daysActiveSpan: ad.daysActiveSpan ?? ad.googleReportedDaysShown ?? 0,\n      longevityTier: ad.longevityTier || 'unknown',\n      isEvergreenWinner: Boolean(ad.isEvergreenWinner),\n      platforms: Array.isArray(ad.platforms) ? ad.platforms.join(', ') : '',\n      regions: Array.isArray(ad.regions) ? ad.regions.join(', ') : '',\n      euTotalReach: ad.euTotalReach ?? '',\n      youtubeVideoUrl: ad.youtubeVideoUrl || '',\n      previewImageUrl: ad.previewImageUrl || '',\n      transparencyUrl: ad.transparencyUrl || '',\n      scrapedAt: ad.scrapedAt || new Date().toISOString(),\n    });\n  }\n}\n\ncreatives.sort((a, b) => (b.daysActiveSpan || 0) - (a.daysActiveSpan || 0));\n\nreturn creatives.map((row) => ({ json: row }));"
+      },
+      "id": "22222222-2222-4222-8222-222222222205",
+      "name": "Flatten & Rank Evergreen Creatives",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 220]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "EvergreenAds",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["creativeId"]
+        },
+        "options": {}
+      },
+      "id": "22222222-2222-4222-8222-222222222206",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1460, 220],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = $input.all().map((i) => i.json).filter((r) => r && r.creativeId);\nconst byAdvertiser = {};\nconst byFormat = {};\n\nfor (const r of rows) {\n  const adv = r.advertiserName || r.domain || 'Unknown';\n  byAdvertiser[adv] = (byAdvertiser[adv] || 0) + 1;\n  const fmt = r.format || 'UNKNOWN';\n  byFormat[fmt] = (byFormat[fmt] || 0) + 1;\n}\n\nconst topAds = rows.slice(0, 10);\nconst topVideoUrls = rows\n  .filter((r) => r.youtubeVideoUrl)\n  .slice(0, 5)\n  .map((r) => `- ${r.advertiserName} (${r.daysActiveSpan}d): ${r.youtubeVideoUrl}`);\n\nconst mdLines = [\n  `# Weekly Competitor Evergreen Google Ads Digest`,\n  `Total evergreen creatives tracked: **${rows.length}**`,\n  `By format: ${Object.entries(byFormat).map(([k, v]) => `${k}=${v}`).join(', ') || 'none'}`,\n  `By advertiser: ${Object.entries(byAdvertiser).map(([k, v]) => `${k}=${v}`).join(', ') || 'none'}`,\n  ``,\n  `## Top 10 Longest-Running Creatives`,\n  ...topAds.map((r, i) => `${i + 1}. **${r.advertiserName}** (${r.format}, ${r.daysActiveSpan}d, ${r.platforms || 'N/A'}) — ${r.transparencyUrl}`),\n];\n\nif (topVideoUrls.length > 0) {\n  mdLines.push('', '## Top Evergreen YouTube Ad Videos', ...topVideoUrls);\n}\n\nconst markdownDigest = mdLines.join('\\n');\nreturn [{\n  json: {\n    totalTracked: rows.length,\n    byAdvertiser,\n    byFormat,\n    markdownDigest,\n    plainTextDigest: markdownDigest.replace(/\\*\\*/g, ''),\n  },\n}];"
+      },
+      "id": "22222222-2222-4222-8222-222222222207",
+      "name": "Build Weekly Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1720, 220]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Configure Competitor Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Competitor Domains": {
+      "main": [
+        [
+          {
+            "node": "Split Competitor Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Competitor Domains": {
+      "main": [
+        [
+          {
+            "node": "Fetch Evergreen Google Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Evergreen Google Ads": {
+      "main": [
+        [
+          {
+            "node": "Flatten & Rank Evergreen Creatives",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten & Rank Evergreen Creatives": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Build Weekly Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "marketing" },
+    { "name": "ppc" },
+    { "name": "google-ads" },
+    { "name": "apify" }
+  ]
+}

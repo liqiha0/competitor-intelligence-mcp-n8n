@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "google-ads-transparency": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=liqihao/google-ads-transparency-intel",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}
