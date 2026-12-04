@@ -1,6 +1,6 @@
 # Competitor Intelligence MCP, Real-Time APIs & n8n Workflows
 
-Zero-proxy **n8n automation workflows**, **Multi-Tenant Real-Time HTTPS APIs**, **TypeScript/Python SDK snippets**, and **Claude/Cursor MCP configs** connecting **7 live B2B intelligence Apify Actors** without headless browsers or third-party proxy subscriptions.
+Zero-proxy **n8n automation workflows**, **Multi-Tenant Real-Time HTTPS APIs**, **TypeScript/Python SDK snippets**, and **Claude/Cursor MCP configs** connecting **8 live B2B intelligence Apify Actors** without headless browsers or third-party proxy subscriptions.
 
 ## Live Apify Store Actors Powered by This Kit
 
@@ -10,11 +10,12 @@ Zero-proxy **n8n automation workflows**, **Multi-Tenant Real-Time HTTPS APIs**, 
 | **Google News & URL Decoder** | [Google News Scraper & Real-Time Article API](https://apify.com/liqihao/google-news-intel) | `https://liqihao--google-news-intel.apify.actor` |
 | **Google Play Reviews & Installs** | [Google Play Reviews & App Intelligence API](https://apify.com/liqihao/google-play-intel) | `https://liqihao--google-play-intel.apify.actor` |
 | **Apple App Store Reviews & Charts** | [Apple App Store Reviews, Charts & App API](https://apify.com/liqihao/apple-app-store-intel) | `https://liqihao--apple-app-store-intel.apify.actor` |
+| **SEC EDGAR Filings & XBRL KPIs** | [SEC EDGAR Filings, Financials & Search API](https://apify.com/liqihao/sec-edgar-intel) | `https://liqihao--sec-edgar-intel.apify.actor` |
 | **Shopify App Store VoC** | [Shopify App Store Pain-Point & Review Intelligence](https://apify.com/liqihao/shopify-appstore-intel) | Batch & Dataset API |
 | **ATS Hiring Signals** | [ATS Hiring Signals (Greenhouse, Lever & Ashby)](https://apify.com/liqihao/ats-hiring-signals) | Batch & Dataset API |
 | **UK Corporate Registry** | [UK Companies House B2B Registry](https://apify.com/liqihao/uk-companies-house-intel) | Batch & Dataset API |
 
-> **Preset Ad Spy Task**: [YouTube Ads Competitor Spy](https://apify.com/liqihao/google-ads-transparency-intel/examples/youtube-ads-competitor-spy) · **1-Star Play Store Radar**: [Google Play 1-Star Bug & Churn Radar](https://apify.com/liqihao/google-play-intel/examples/competitor-1star-bug-radar) · **1-Star iOS Radar**: [iOS App Store 1-Star Bug & Churn Radar](https://apify.com/liqihao/apple-app-store-intel/examples/ios-1star-bug-churn-radar) · **AI News Digest**: [AI & Tech News Daily Digest](https://apify.com/liqihao/google-news-intel/examples/ai-news-daily-digest)
+> **Preset Ad Spy Task**: [YouTube Ads Competitor Spy](https://apify.com/liqihao/google-ads-transparency-intel/examples/youtube-ads-competitor-spy) · **1-Star Play Store Radar**: [Google Play 1-Star Bug & Churn Radar](https://apify.com/liqihao/google-play-intel/examples/competitor-1star-bug-radar) · **1-Star iOS Radar**: [iOS App Store 1-Star Bug & Churn Radar](https://apify.com/liqihao/apple-app-store-intel/examples/ios-1star-bug-churn-radar) · **Big Tech SEC Filings Tracker**: [Big Tech SEC 10-K, 8-K & Form 4 Insider Tracker](https://apify.com/liqihao/sec-edgar-intel/examples/mag7-sec-filings-insider-tracker) · **AI News Digest**: [AI & Tech News Daily Digest](https://apify.com/liqihao/google-news-intel/examples/ai-news-daily-digest)
 
 ---
 
@@ -63,6 +64,10 @@ curl -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
 # 4. Apple App Store Reviews & Top Charts ($0.40 / 1k reviews)
 curl -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
   "https://liqihao--apple-app-store-intel.apify.actor/v1/reviews?appId=6448311069&country=us&score=1&limit=10"
+
+# 5. SEC EDGAR Filings & Standardized US-GAAP Financials ($1.00 / 1k filings)
+curl -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
+  "https://liqihao--sec-edgar-intel.apify.actor/v1/filings?ticker=AAPL&forms=10-K,8-K,4&limit=10"
 ```
 
 ### Run Local Code Examples
