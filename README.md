@@ -6,11 +6,11 @@ Zero-proxy **n8n automation workflows**, **Real-Time Standby HTTPS APIs**, **Typ
 
 | Intelligence Source | Live Apify Actor | Pricing (Free → Gold+) | Real-Time Standby API |
 | --- | --- | --- | --- |
-| **Google & YouTube Ads** | [Google Ads Transparency Scraper & Real-Time API](https://apify.com/liqihao/google-ads-transparency-intel) | `$1.00/1k` → `$0.70/1k` all-in | `https://liqihao--google-ads-transparency-intel.apify.actor` |
-| **Google Play Reviews & Installs** | [Google Play Reviews & App Scraper API](https://apify.com/liqihao/google-play-intel) | `$0.10/1k` → `$0.07/1k` reviews | `https://liqihao--google-play-intel.apify.actor` |
+| **Google & YouTube Ads** | [Google Ads Transparency Scraper & Real-Time API](https://apify.com/liqihao/google-ads-transparency-scraper) | `$1.00/1k` → `$0.70/1k` all-in | `https://liqihao--google-ads-transparency-scraper.apify.actor` |
+| **Google Play Reviews & Installs** | [Google Play Reviews & App Scraper API](https://apify.com/liqihao/google-play-reviews-scraper) | `$0.10/1k` → `$0.07/1k` reviews | `https://liqihao--google-play-reviews-scraper.apify.actor` |
 | **Greenhouse, Lever & Ashby Jobs** | [Greenhouse, Lever & Ashby Jobs Scraper (ATS API)](https://apify.com/liqihao/ats-hiring-signals) | `$0.80/1k` → `$0.56/1k` jobs | Batch & Dataset API |
 
-> **Preset Tasks**: [YouTube Ads Competitor Spy](https://apify.com/liqihao/google-ads-transparency-intel/examples/youtube-ads-competitor-spy) · [Google Search Text Ads Monitor](https://apify.com/liqihao/google-ads-transparency-intel/examples/google-search-ads-monitor) · [Google Play 1-Star Bug & Churn Radar](https://apify.com/liqihao/google-play-intel/examples/competitor-1star-bug-radar) · [Greenhouse Jobs & Tech Stack Scraper](https://apify.com/liqihao/ats-hiring-signals/examples/greenhouse-jobs-scraper) · [Ashby AI Startup Hiring Signals](https://apify.com/liqihao/ats-hiring-signals/examples/ashby-ai-startup-jobs)
+> **Public Preset Tasks**: [YouTube Ads Competitor Spy](https://apify.com/liqihao/google-ads-transparency-scraper/examples/youtube-ads-competitor-spy) · [Google Play 1-Star Bug & Churn Radar](https://apify.com/liqihao/google-play-reviews-scraper/examples/competitor-1star-bug-radar) · [Greenhouse Jobs & Tech Stack Scraper](https://apify.com/liqihao/ats-hiring-signals/examples/greenhouse-jobs-scraper) · [Ashby AI Startup Hiring Signals](https://apify.com/liqihao/ats-hiring-signals/examples/ashby-ai-startup-jobs)
 
 ---
 
@@ -20,14 +20,14 @@ Call both Standby Multi-Tenant Server Actors synchronously over plain HTTPS with
 
 ```bash
 # 1. Google & YouTube Evergreen Ads ($1.00 / 1k creatives all-in)
-curl -X POST "https://liqihao--google-ads-transparency-intel.apify.actor/v1/ads" \
+curl -X POST "https://liqihao--google-ads-transparency-scraper.apify.actor/v1/ads" \
   -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"domain":"shopify.com","format":"VIDEO","minDaysActive":30,"includeDetails":true,"extractYouTube":true,"limit":10}'
 
 # 2. Google Play 1-Star Reviews & Exact Install Metadata ($0.10 / 1k reviews)
 curl -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
-  "https://liqihao--google-play-intel.apify.actor/v1/reviews?appId=com.openai.chatgpt&sort=newest&score=1&limit=10"
+  "https://liqihao--google-play-reviews-scraper.apify.actor/v1/reviews?appId=com.openai.chatgpt&sort=newest&score=1&limit=10"
 ```
 
 ### Run Local Code Examples
