@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "google-ads-transparency": {
-      "url": "https://mcp.apify.com/?actors=liqihao/google-ads-transparency-intel",
+      "url": "https://mcp.apify.com/?actors=liqihao/google-ads-transparency-scraper,liqihao/google-play-reviews-scraper,liqihao/ats-hiring-signals",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }
