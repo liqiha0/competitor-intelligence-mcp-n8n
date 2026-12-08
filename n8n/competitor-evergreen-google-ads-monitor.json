@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Competitor Evergreen Google & YouTube Ads Monitor\n\n### How it works\nEvery week (or on manual test), this workflow takes a list of competitor domains, calls the **Google Ads Transparency Real-Time Server Actor** (`google-ads-transparency-intel`), isolates **evergreen ads running for 30+ days**, extracts YouTube video IDs/URLs and EU DSA reach metrics, saves deduplicated rows into Google Sheets, and builds a ready-to-send weekly executive digest.\n\n### Setup\n1. Create a free Apify account and copy your API token (`Settings > Integrations`).\n2. In **Fetch Evergreen Google Ads**, create a **Header Auth** credential: Name = `Authorization`, Value = `Bearer YOUR_APIFY_TOKEN`.\n3. In **Configure Competitor Domains**, replace `shopify.com` and `klaviyo.com` with your competitors.\n4. In **Save to Google Sheets**, select your Google Sheets OAuth credential and target Spreadsheet ID (with an `EvergreenAds` tab).\n5. Optionally connect **Build Weekly Digest** to Slack, Gmail, or Notion.\n\n### Customization\n- Lower `minDaysActive` to `7` to track early creative tests, or set `format` to `VIDEO` to focus exclusively on competitor YouTube campaigns.\n- Filter by country ISO-2 code (`US`, `GB`, `DE`) instead of `ALL`.",
+        "content": "## Competitor Evergreen Google & YouTube Ads Monitor\n\n### How it works\nEvery week (or on manual test), this workflow takes a list of competitor domains, calls the **Google Ads Transparency Real-Time Server Actor** (`google-ads-transparency-scraper`), isolates **evergreen ads running for 30+ days**, extracts YouTube video IDs/URLs and EU DSA reach metrics, saves deduplicated rows into Google Sheets, and builds a ready-to-send weekly executive digest.\n\n### Setup\n1. Create a free Apify account and copy your API token (`Settings > Integrations`).\n2. In **Fetch Evergreen Google Ads**, create a **Header Auth** credential: Name = `Authorization`, Value = `Bearer YOUR_APIFY_TOKEN`.\n3. In **Configure Competitor Domains**, replace `shopify.com` and `klaviyo.com` with your competitors.\n4. In **Save to Google Sheets**, select your Google Sheets OAuth credential and target Spreadsheet ID (with an `EvergreenAds` tab).\n5. Optionally connect **Build Weekly Digest** to Slack, Gmail, or Notion.\n\n### Customization\n- Lower `minDaysActive` to `7` to track early creative tests, or set `format` to `VIDEO` to focus exclusively on competitor YouTube campaigns.\n- Filter by country ISO-2 code (`US`, `GB`, `DE`) instead of `ALL`.",
         "height": 460,
         "width": 520,
         "color": 3
@@ -132,7 +132,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://liqihao--google-ads-transparency-intel.apify.actor/v1/ads",
+        "url": "https://liqihao--google-ads-transparency-scraper.apify.actor/v1/ads",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
