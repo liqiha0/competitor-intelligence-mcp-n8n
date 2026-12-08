@@ -1,6 +1,6 @@
 # Sample Claude & Cursor MCP Prompts
 
-Once you connect `liqihao/google-ads-transparency-intel` via `mcp/claude-desktop-config.json` or `mcp/cursor-mcp.json`, try these prompts:
+Once you connect `liqihao/google-ads-transparency-scraper` (plus `google-play-reviews-scraper` & `ats-hiring-signals`) via `mcp/claude-desktop-config.json` or `mcp/cursor-mcp.json`, try these prompts:
 
 1. **Find Competitor Evergreen Winners**
    > Use the Google Ads Transparency Actor to pull the top 20 ads for `shopify.com` that have been active for at least 30 days (`minDaysActive: 30`). Group them by format and summarize their longest-running value propositions.
