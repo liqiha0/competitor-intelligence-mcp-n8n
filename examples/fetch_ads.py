@@ -9,7 +9,7 @@ import sys
 import urllib.error
 import urllib.request
 
-BASE_URL = "https://liqihao--google-ads-transparency-intel.apify.actor"
+BASE_URL = "https://liqihao--google-ads-transparency-scraper.apify.actor"
 
 
 def fetch_ads(
