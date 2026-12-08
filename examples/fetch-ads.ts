@@ -6,7 +6,7 @@
  *   bun run examples/fetch-ads.ts shopify.com
  */
 
-const BASE_URL = 'https://liqihao--google-ads-transparency-intel.apify.actor';
+const BASE_URL = 'https://liqihao--google-ads-transparency-scraper.apify.actor';
 
 interface AdvertiserSuggestion {
     advertiserId: string;
